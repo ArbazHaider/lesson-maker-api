@@ -8,10 +8,10 @@ builder.Services.AddControllers();
 // 2. Add CORS so React can talk to this API
 builder.Services.AddCors(options => {
     options.AddPolicy("AllowFrontend", policy => {
-        policy.WithOrigins("http://localhost:5173", "https://lesson-maker-frontend.vercel.app/ , https://lesson-maker-frontend.vercel.app")
-              .AllowAnyHeader()
-              .AllowAnyMethod();
-    });
+    policy.AllowAnyOrigin() // This lets ANY website talk to your backend
+          .AllowAnyHeader()
+          .AllowAnyMethod();
+});
 });
 
 
