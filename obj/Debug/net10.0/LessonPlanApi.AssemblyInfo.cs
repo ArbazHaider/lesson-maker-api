@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LessonPlanApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+77c28ecd86fc214ff9915679ed7c0272de145e0b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0b0666396803f7f4ecb45a352f1c25dcc4f98702")]
 [assembly: System.Reflection.AssemblyProductAttribute("LessonPlanApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LessonPlanApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
