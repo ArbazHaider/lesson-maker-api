@@ -1,0 +1,6 @@
+@LessonPlanApi_HostAddress = http://localhost:5026
+
+GET {{LessonPlanApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
