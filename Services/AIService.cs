@@ -12,8 +12,8 @@ public class AIService : IAIService
     public AIService(IConfiguration config, HttpClient http)
     {
         _http = http;
-        // This pulls the key from appsettings.json
-        _apiKey = config["ClaudeApiKey"] ?? throw new ArgumentNullException("ClaudeApiKey is missing in appsettings.json!");
+        // This pulls the key from appsettings.json locally, or Variables in Railway
+        _apiKey = config["ClaudeApiKey"] ?? throw new ArgumentNullException("ClaudeApiKey is missing!");
     }
 
     public async Task<GeneratedLessonPlan?> GenerateLessonPlan(LessonPlanRequest request)
@@ -43,16 +43,23 @@ public class AIService : IAIService
 
         var requestBody = new
         {
-            model = "claude-3-sonnet-20240229", // Or whichever Claude model you prefer
+            model = "claude-3-sonnet-20240229",
             max_tokens = 2000,
             messages = new[] { new { role = "user", content = prompt } }
+        };
+
+        // FIX: Tell .NET to leave your variable names exactly as you typed them (no camelCase)
+        var jsonOptions = new JsonSerializerOptions 
+        { 
+            PropertyNamingPolicy = null 
         };
 
         _http.DefaultRequestHeaders.Clear();
         _http.DefaultRequestHeaders.Add("x-api-key", _apiKey);
         _http.DefaultRequestHeaders.Add("anthropic-version", "2023-06-01");
 
-        var response = await _http.PostAsJsonAsync("https://api.anthropic.com/v1/messages", requestBody);
+        // FIX: Pass the jsonOptions into the Post request
+        var response = await _http.PostAsJsonAsync("https://api.anthropic.com/v1/messages", requestBody, jsonOptions);
         
         if (!response.IsSuccessStatusCode)
         {
