@@ -8,7 +8,7 @@ builder.Services.AddControllers();
 // 2. Add CORS so React can talk to this API
 builder.Services.AddCors(options => {
     options.AddPolicy("AllowFrontend", policy => {
-    policy.AllowAnyOrigin() // This lets ANY website talk to your backend
+    policy.AllowAnyOrigin() 
           .AllowAnyHeader()
           .AllowAnyMethod();
 });
